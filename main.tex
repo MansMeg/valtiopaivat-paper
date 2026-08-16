@@ -26,7 +26,7 @@
 
 
 \title{The Finnish Diet of the Estates records and representatives, 1809--1906}
-\author{Nisse Bergman, Fredrik Norén, Väinö Yrjänäinen, Robert Borges, Måns Magnusson, Jan Teorell}
+\author{Matti La Mela, Robert Borges, Måns Magnusson}
 \date{}
 
 \begin{document}
@@ -34,14 +34,14 @@
 \maketitle
 
 
-\draftnote{Working title and author list are placeholders. Replace author order, affiliations, and contributions once the project team has agreed on them.}
+\draftnote{Working title and author list are placeholders. Replace author order, affiliations, and contributions once as you like Matti.}
 
 \draftnote{
-This draft rewrites the initial voting-records copy as a Valtiopäivät dataset paper. It keeps the technical-validation architecture from the SWERIK data papers, but the concrete tests and quality estimates must be replaced with the tests implemented in \texttt{valtiopaivat-records} and \texttt{valtiopaivat-persons}.
+The draft use the technical-validation architecture from the SWERIK data papers, but the concrete tests and quality estimates must be replaced with the tests implemented in \texttt{valtiopaivat-records} and \texttt{valtiopaivat-persons}.
 }
 
 \begin{abstract}
-We present an initial research dataset for the Finnish Diet of the Estates, the nineteenth-century parliamentary institution of the Grand Duchy of Finland. The dataset combines two resources: a text corpus of estate records and a person-centred register of representatives. The current record corpus contains TEI-encoded proceedings from the estate diets between 1863--1864 and 1905--1906, while the person dataset contains stable identifiers, names, estate affiliations, diet memberships, and links to Wikipedia-derived source pages for representatives from the Porvoo Diet and later estate diets. Together, these resources make the Finnish estate parliament available as reusable, version-controlled research data and align it with the broader SWERIK model for parliamentary corpora. We describe the data model, repository structure, provenance, planned validation tests, manual review workflow, known limitations, and intended access patterns.
+We present a research dataset for the Finnish Diet of the Estates, the nineteenth-century parliamentary institution of the Grand Duchy of Finland. The dataset combines two resources: a text corpus of estate records and a person-centred register of representatives. The current record corpus contains TEI-encoded proceedings from the estate diets between 1863--1864 and 1905--1906, while the person dataset contains stable identifiers, names, estate affiliations, diet memberships, and source pages for representatives from the Porvoo (What is this?) Diet and later estate diets. Together, these resources make the Finnish estate parliament available as reusable, version-controlled research data and align it with broader parliamentary corpora. We describe the data model, repository structure, provenance, planned validation tests, manual review workflow, known limitations, and intended access patterns.
 \end{abstract}
 
 \noindent\textbf{Keywords:} parliamentary data; Finnish Diet of the Estates; Valtiopäivät; estate representation; historical corpora; data curation; research infrastructure
@@ -52,29 +52,27 @@ We present an initial research dataset for the Finnish Diet of the Estates, the 
 
 \draftnote{Scientific Data calls this section ``Background \& Summary''. It should motivate the dataset and its reuse value, cite relevant historical work on the Finnish Diet of the Estates, and avoid presenting new substantive findings as the paper's main contribution.}
 
-The Finnish Diet of the Estates, or \textit{valtiopäivät}, was the central representative institution of the Grand Duchy of Finland before the parliamentary reform of 1906. It organised political representation through the four estates: nobility, clergy, burghers, and peasants. The institution is important for research on imperial and national state formation, estate representation, constitutional development, political language, elite networks, and the emergence of modern Finnish parliamentary politics.
+The Finnish Diet of the Estates, or the \textit{valtiopäivät}, was the central representative institution of the Grand Duchy of Finland before the parliamentary reform of 1906 \cite{TODO}. It organised political representation through the four estates: nobility, clergy, burghers, and peasants. The institution is important for research on imperial and national state formation, estate representation, constitutional development, political language, elite networks, and the emergence of modern Finnish parliamentary politics.
 
-Despite its historical importance, the nineteenth-century Finnish estate parliament has not been available in the same reusable, version-controlled form as many modern parliamentary corpora. Researchers have often had to work from digitised page images, OCR text, lists of representatives, or manually curated local datasets. These materials are valuable, but they are difficult to cite, validate, join, and improve cumulatively. The Valtiopäivät dataset presented here is intended to provide a shared public data layer for this material.
+Despite its historical importance, the nineteenth-century Finnish estate parliament has not been available in a reusable, version-controlled form comparable to many modern parliamentary corpora \cite{TODO}. Researchers have often had to work from digitised page images, OCR text, lists of representatives, or manually curated local datasets \cite{TODO}. These materials are valuable, but they are difficult to cite, validate, join, and improve cumulatively. The Valtiopäivät dataset presented here is intended to provide a shared public data structure for this material.
 
-The resource currently consists of two repositories. The \texttt{valtiopaivat-records} repository contains TEI XML files representing parliamentary records. The \texttt{valtiopaivat-persons} repository contains person-centred metadata for representatives, including stable SWERIK-style person identifiers, names, estate memberships, diet memberships, and source links. The two repositories are designed to be used together: the record corpus preserves and structures parliamentary proceedings, while the person dataset provides the identifiers and institutional metadata needed to link people across sessions, estates, and documents.
+The resource currently consists of two repositories. The \texttt{valtiopaivat-records} repository contains ParlaClarin TEI XML files \cite{TODO} representing parliamentary records. The \texttt{valtiopaivat-persons} repository contains person-centred metadata for representatives, including stable person identifiers, names, estate memberships, diet memberships, and source links. The two repositories are designed to be used together: the record corpus preserves and structures parliamentary proceedings, while the person dataset provides the identifiers and institutional metadata needed to link people across sessions, estates, and documents.
 
 \subsection{The Finnish Diet of the Estates}
 
-\draftnote{Add a historically grounded account of the Diet's legal and institutional development. At minimum, cover the Porvoo Diet of 1809, the reopening of estate diets in 1863, the later sessions through 1905--1906, and the transition to the unicameral Parliament of Finland after the 1906 reform.}
+\draftnote{Add a historically grounded account of the Diet's legal and institutional development. Cover the Porvoo Diet of 1809, the reopening of estate diets in 1863, the later sessions through 1905--1906, and the transition to the unicameral Parliament of Finland after the 1906 reform.}
 
-The dataset covers a parliamentary institution that differs from modern party-based parliaments. Representation is estate-based rather than organised through a unified elected chamber. The four estates met and recorded proceedings separately, and source publication practices vary by estate, session, and language. The data model therefore treats estate, diet, and source volume as first-order metadata rather than as secondary annotations.
+The dataset covers a parliamentary institution that differs from modern party-based parliaments. Representation is estate-based rather than organised through a unified elected chamber. The four estates met and recorded proceedings separately, and source publication practices vary by estate, session, and language. 
 
 \subsection{The records as source material}
 
 \draftnote{Specify the archival and digital source routes used to create the record files: source collection, page images or PDFs, OCR process, PDF hosting, and any known gaps.}
 
-The record corpus is currently organised by diet or session folder under \texttt{data/}. The development branch of the repository contains 152 TEI XML files across 15 session folders, including material from 1863--1864, 1867, 1872, 1877, 1877--1878, 1882, 1885, 1888, 1891, 1894, 1897, 1899, 1900, 1904--1905, and 1905--1906. File names encode source type, session, estate, and volume number, for example \texttt{prot\_1863-1864\_adeln\_I.xml}.
+The record corpus is currently organised into diet- or session-specific folders under \texttt{data/}. The development branch of the repository contains 152 TEI XML files across 15 sessions, including material from 1863--1864, 1867, 1872, 1877, 1877--1878, 1882, 1885, 1888, 1891, 1894, 1897, 1899, 1900, 1904--1905, and 1905--1906. File names encode source type, session, estate, and volume number, for example \texttt{prot\_1863-1864\_adeln\_I.xml}.
 
-The TEI files preserve page-level links to source PDFs using \texttt{<pb>} elements and encode OCR-derived text as a combination of \texttt{<note>}, \texttt{<u>}, and \texttt{<seg>} elements with stable \texttt{xml:id} attributes. In the development branch, the XML contains approximately 91,598 page breaks, 644,531 note elements, 98,612 utterance elements, and 98,612 segment elements. The development branch also adds element-level language labels, mostly Swedish and Finnish, with a smaller set marked as unknown. This means that the corpus has moved beyond a pure page-and-note representation, but it should still be treated as a source-derived proceedings layer unless specific semantic annotations are documented in the release.
+The TEI files preserve page-level links to source PDFs using \texttt{<pb>} elements and encode OCR-derived text as a combination of \texttt{<note>}, \texttt{<u>}, and \texttt{<seg>} elements with stable \texttt{xml:id} attributes. In the development branch, the XML contains approximately 91,598 pages, 644,531 text elements, 98,612 utterance elements, and 98,612 segment elements. The development branch also adds element-level language labels, mostly Swedish and Finnish, and a smaller set marked as unknown language. 
 
-\subsection{Relationship to SWERIK parliamentary data}
-
-The Valtiopäivät dataset follows the broader SWERIK approach to parliamentary corpus infrastructure. Earlier SWERIK work has released Swedish parliamentary records and motions as versioned, testable corpora with explicit data interfaces \cite{yrjanainen-etal-2024-swedish,borges2026motions}. The present dataset extends that approach to Finnish nineteenth-century estate material. The shared principles are stable identifiers, public repository structure, semantic versioning, data-integrity tests, quality estimation where possible, and transparent manual review of sampled changes \cite{yrjanainen2025iterative}.
+The Valtiopäivät dataset follows the broader Swedish Parliamentary Corpora approach to parliamentary corpus infrastructure \cite{yrjanainen-etal-2024-swedish,borges2026motions}. The present dataset extends that approach to Finnish nineteenth-century estate material. The shared principles are stable identifiers, public repository structure, semantic versioning, data-integrity tests, quality estimation where possible, and transparent manual review of sampled changes \cite{yrjanainen2025iterative}.
 
 \section{Methods}
 
@@ -82,31 +80,36 @@ The Valtiopäivät dataset follows the broader SWERIK approach to parliamentary 
 
 \subsection{Acquisition and preprocessing}
 
-The record files are stored as TEI XML and maintain links to page-level PDF derivatives. The source text appears to have been generated from digitised parliamentary documents through OCR or OCR-like extraction and then converted into a minimal TEI representation. The TEI header records the title, publication authority, source description, and a correction policy stating that no correction of the source texts was performed. This is important: the corpus is intended to preserve a source-derived textual state, while later curation steps should be documented as explicit data revisions rather than silent editorial normalisation.
+The record files are stored as TEI XML and maintain links to page-level PDF documents. The source text have been generated from digitised parliamentary documents through OCR and then converted into a minimal TEI representation. The TEI header records the title, publication authority, source description, and a correction policy stating that no corrections to the source texts were made. This is important: the corpus is intended to preserve the original textual source.
 
 \draftnote{Add the exact acquisition route: where the original scans came from, how PDFs were produced, what OCR engine was used, whether ALTO or another intermediate format exists, and whether there are language-specific OCR models for Swedish/Finnish.}
 
 \subsection{TEI conversion and record structure}
 
-Each record file is represented as a TEI document with a \texttt{teiHeader}, a front matter section, and a body. The front matter contains a \texttt{docDate}; in the current draft data this date is often a session-level placeholder and must be validated against the source. The body contains page breaks and OCR-derived textual elements. Notes, utterances, segments, and divisions have stable XML identifiers, which makes the representation addressable and suitable for later correction, segmentation, and review.
+Each record file is represented as a TEI document with a \texttt{teiHeader}, a front matter section, and a body. The front matter contains a \texttt{docDate}; this date is often a session-level placeholder and must be validated against the source. The body contains page breaks and OCR-derived textual elements. Notes, utterances, segments, and divisions have stable XML identifiers, which makes the representation addressable and suitable for later correction, segmentation, and review.
 
-The current estate labels in file names include Swedish and Finnish variants, such as \texttt{adeln}, \texttt{borgare}, \texttt{praster}, \texttt{prester}, \texttt{papisto}, \texttt{bonde}, \texttt{talonpojat}, and \texttt{porvaristo}. A release-ready version should expose a normalised estate field while preserving the source/file label for provenance.
+The current estate labels in file names include Swedish and Finnish variants, such as \texttt{adeln}, \texttt{borgare}, \texttt{praster}, \texttt{prester}, \texttt{papisto}, \texttt{bonde}, \texttt{talonpojat}, and \texttt{porvaristo}. 
+
+\draftnote{Should a release-ready version expose a normalised estate field while preserving the source/file label for provenance?}
 
 \subsection{Creating the representative register}
 
-The person repository currently contains three tabular data files and one JSON registry. The file \texttt{name.csv} maps stable \texttt{swerik\_person\_id} values to names. The file \texttt{representative\_in.csv} records person participation by diet and estate. The file \texttt{wikipedia-url.csv} stores source URLs. The JSON file \texttt{person-registry.json} provides a denormalised person-centred view with names, diets, estates, and diet-estate pairs.
+The person repository currently contains three tabular data files and one JSON registry. 
+\draftnote{We should remove the JSON. Also. We should have a person file, no?}
 
-In the current checkout, the person data contains 1,798 name rows, 1,766 registry entries, 4,379 diet-estate representative rows, and 1,766 Wikipedia URL rows. The representative table covers 14 diet labels, including the Porvoo Diet, the ordinary estate diets from 1863 to 1904, and the extraordinary estate diet of 1905. Estate memberships in the representative table are distributed across nobility, peasants, burghers, and clergy. A small number of persons appear in more than one estate across the dataset; these cases should be preserved as historical data and validated rather than collapsed to a single timeless estate attribute.
+The file \texttt{name.csv} maps stable \texttt{person\_id} values to names. The file \texttt{representative\_in.csv} records person participation by diet and estate. The file \texttt{wikipedia-url.csv} stores source URLs. The JSON file \texttt{person-registry.json} provides a denormalised person-centred view with names, diets, estates, and diet-estate pairs.
+
+In the current version, the person data contains 1,798 name rows, 1,766 registry entries, 4,379 diet-estate representative rows, and 1,766 Wikipedia URL rows. The representative table covers 14 diet labels, including the Porvoo Diet, the ordinary estate diets from 1863 to 1904, and the extraordinary estate diet of 1905. Estate memberships in the representative table are distributed across nobility, peasants, burghers, and clergy. A small number of persons appear in more than one estate across the dataset; these cases should be preserved as historical data and validated rather than collapsed to a single timeless estate attribute.
 
 \draftnote{The records repo includes an 1872 folder, and the persons source folder also has a Wikipedia 1872 file, but \texttt{representative\_in.csv} did not list \texttt{Säätyvaltiopäivät-1872} in the current checkout. Check whether this is intentional, a naming mismatch, or a missing person-data import.}
 
 \subsection{Versioning and iterative curation}
 
-The Valtiopäivät dataset follows the versioning model developed for the Swedish Parliament Corpus and the Swedish Parliamentary Motions Corpus \cite{yrjanainen-etal-2024-swedish,borges2026motions}. In this model, the dataset is treated as a versioned state of the data rather than a one-off publication \cite{yrjanainen2025iterative}. Each released version represents the current best public state of the data, with stable file locations, stable identifiers, documented formats, and a release history that allows researchers to cite and reproduce analyses against a specific corpus version. We use semantic versioning for data: major versions mark incompatible changes to the data interface or interpretation, minor versions add new data or metadata in a backwards-compatible way, and patch versions correct errors or add data-integrity tests without changing the expected user-facing structure.
+The Valtiopäivät dataset follows the versioning model developed for the Swedish Parliament Corpora \cite{yrjanainen-etal-2024-swedish,borges2026motions}. In this model, the dataset is treated as a versioned state of the data rather than a one-off publication \cite{yrjanainen2025iterative}. Each released version represents the current best public state of the data, with stable file locations, stable identifiers, documented formats, and a release history that allows researchers to cite and reproduce analyses against a specific corpus version. We use semantic versioning for data: major versions mark incompatible changes to the data interface or interpretation, minor versions add new data or metadata in a backwards-compatible way, and patch versions correct errors or add data-integrity tests without changing the expected user-facing structure.
 
-This approach also makes data curation an iterative process. Large historical parliamentary datasets cannot be made final before release: they combine historically changing sources, OCR and parsing steps, source-critical decisions, and person-linking tasks that are too large for complete manual inspection. Following the agile corpus-creation perspective of Voormann and Gut \cite{voorman2008}, and the implementation in earlier SWERIK corpora \cite{yrjanainen-etal-2024-swedish,borges2026motions}, corrections are handled as transparent revisions. Proposed changes are made in version control, checked by automated data-integrity tests, documented through issue or pull-request discussion, and, where relevant, manually reviewed through sampled examples before release.
+This approach also makes data curation an iterative process. Large historical parliamentary datasets cannot be made final before release: they combine historically changing sources, OCR and parsing steps, source-critical decisions, and person-linking tasks that are too large for complete manual inspection. Following the agile corpus-creation perspective of Voormann and Gut \cite{voorman2008} and its implementation in earlier Swedish parliamentary corpora \cite{yrjanainen-etal-2024-swedish,borges2026motions}, corrections are treated as transparent revisions. Proposed changes are made in version control, checked by automated data-integrity tests, documented through issue or pull-request discussion, and, where relevant, manually reviewed through sampled examples before release.
 
-The theoretical motivation for this workflow is given by Yrjänäinen, Jonasson and Magnusson \cite{yrjanainen2025iterative}, who formalise iterative data curation as a process that can improve large datasets while preserving statistical control over quality. In practice, this means that error correction is not treated as an exceptional event or as evidence that the corpus has failed. Instead, errors are expected observations about a complex data object: they are documented, converted into tests or quality-estimation data where possible, corrected in a new corpus state, and made visible through versioned releases.
+The theoretical motivation for this workflow is given by Yrjänäinen, Jonasson and Magnusson \cite{yrjanainen2025iterative}, who formalise iterative data curation as a process that can improve large datasets while preserving statistical control over quality. In practice, this means that error correction is not treated as an exceptional event or as evidence that the corpus has failed. Instead, errors are expected: they are documented, converted into tests or quality-estimation data where possible, corrected in a new corpus state, and made visible through versioned releases.
 
 \section{Data Records}
 
@@ -128,7 +131,7 @@ valtiopaivat-records/
   test/
 \end{verbatim}
 
-The \texttt{data/} directory contains TEI XML files organised by session. Each file represents a source volume for a particular estate or estate-label variant. Within each TEI file, \texttt{<pb>} elements link the text to page-level PDF resources, while \texttt{<note>} elements preserve OCR-derived textual content. The current representation should be understood as a structured source-text layer. Downstream users who require speeches, agenda items, topics, or named speakers should use only those annotations that are explicitly present in a released version.
+The \texttt{data/} directory contains TEI XML files organised by session. Each file represents a source volume for a particular estate or estate-label variant. Within each TEI file, \texttt{<pb>} elements link the text to page-level PDF resources, while \texttt{<note>} elements preserve OCR-derived textual content. The current representation should be understood as a structured source-text layer. Downstream users who require speeches, agenda items, topics, or named speakers should use only annotations explicitly present in a released version.
 
 \subsection{The representative metadata}
 
@@ -147,23 +150,26 @@ valtiopaivat-persons/
   test/
 \end{verbatim}
 
-The central join key is \texttt{swerik\_person\_id}. In \texttt{name.csv}, each row links an identifier to a name string. In \texttt{representative\_in.csv}, each row links a person identifier to a diet and estate. In \texttt{wikipedia-url.csv}, each row links a person identifier to the Wikipedia source path used by the current data extraction. The JSON registry repeats this information in a person-centred representation and is useful for browsing, validation, and scripted inspection.
+The central join key is \texttt{person\_id}. In \texttt{name.csv}, each row links an identifier to a name string. In \texttt{representative\_in.csv}, each row links a person identifier to a diet and estate. In \texttt{wikipedia-url.csv}, each row links a person identifier to the Wikipedia source path used by the current data extraction. The JSON registry repeats this information in a person-centred representation and is useful for browsing, validation, and scripted inspection.
 
 \subsection{Identifiers and provenance}
 
-The dataset separates stable internal identifiers from source labels. The person repository uses SWERIK-style identifiers as stable internal person keys. Diet labels, estate labels, file names, page links, and Wikipedia URLs are provenance-bearing fields and should not be treated as complete authority identifiers by themselves.
+The dataset separates stable internal identifiers from source labels. The person repository uses identifiers as stable internal person keys. Diet labels, estate labels, file names, page links, and Wikipedia URLs are provenance-bearing fields and should not be treated as complete authority identifiers by themselves.
 
-For records, the file path identifies the session and source volume, while page-level \texttt{facs} links preserve traceability to PDF pages. For textual units, \texttt{xml:id} values on notes, utterances, segments, and divisions allow exact citation, correction, and sampling. A release-ready version should document whether these XML identifiers are stable across patch releases and how they are regenerated if a file is re-OCRed or resegmented.
+For records, the file path identifies the session and source volume, while page-level \texttt{facs} links preserve traceability to PDF pages. For textual units, \texttt{xml:id} values on notes, utterances, segments, and divisions allow exact citation, correction, and sampling. 
+
+
+\draftnote{A release-ready version should document whether these XML identifiers are stable across patch releases and how they are regenerated if a file is re-OCRed or resegmented.}
 
 \subsection{Repository and release}
 
-With this paper, we plan to release version 1.0.0 of both \texttt{valtiopaivat-records} and \texttt{valtiopaivat-persons}. The records repository will define the first stable public interface for the TEI representation of the estate proceedings. The persons repository will define the first stable public interface for representative metadata and its links to sources. Both repositories are version-controlled and should be archived as citable releases.
+With this paper, we release version 1.0.0 of both \texttt{valtiopaivat-records} and \texttt{valtiopaivat-persons}. The records repository will define the first stable public interface for the TEI representation of the estate proceedings. The persons repository will define the first stable public interface for representative metadata and its links to sources. Both repositories are version-controlled and are citable releases.
 
 \section{Data Overview}
 
-\draftnote{Replace this paragraph with a small descriptive table or figure once final release statistics have been computed in a reproducible script.}
+\draftnote{Replace this paragraph with a small descriptive table or figure once final release statistics have been computed.}
 
-In the current development branch, the records repository contains 152 TEI XML files, approximately 356 MB of XML, around 91,598 page-break elements, 644,531 note elements, 98,612 utterance elements, and 98,612 segment elements. The person repository contains 1,766 person-registry entries and 4,379 diet-estate membership rows. The largest estate category in the current representative table is nobility, followed by peasants, burghers, and clergy.
+In the current development branch, the records repository contains 152 TEI XML files, approximately 356 MB of XML, around 91,598 pages, 644,531 note elements, 98,612 utterance elements, and 98,612 segment elements. The person repository contains 1,766 person-registry entries and 4,379 diet-estate membership rows. The largest estate category in the current representative table is nobility, followed by peasants, burghers, and clergy.
 
 \begin{table}[h]
 \centering
@@ -189,59 +195,64 @@ Wikipedia URL rows & 1,766 \\
 
 \section{Technical Validation}
 
-\draftnote{This section intentionally keeps the technical-validation logic from the voting-records draft, but the concrete tests must be replaced with the actual Valtiopäivät tests. Follow SWERIK decision 0021: semantic test names, module docstrings explaining the corpus guarantee, actionable failures, structured diagnostics in \texttt{test/results/}, \texttt{trainerlog} for progress, and CI inclusion for release-blocking tests.}
+\draftnote{We should here write short about the general principles. The data as state, keep the data to represent the sources etc.}
 
 \subsection{Automated data-integrity tests}
 
-Before release, and before changes are merged into the data-materials development branch, the Valtiopäivät dataset should be checked using the same distinction between data-integrity testing and quality estimation used in the Swedish Parliament Corpora \cite{yrjanainen-etal-2024-swedish,borges2026motions}. Data-integrity tests are deterministic checks that should hold across the entire released dataset. They are designed to catch broken structure, impossible references, and violations of the public data interface before a revision is accepted.
+Before release, and before new revisions are accepted into the data development branch, the Valtiopäivät dataset is  checked using the same data-integrity testing and quality estimation used in the Swedish Parliament Corpora \cite{yrjanainen-etal-2024-swedish,borges2026motions}. 
 
-For \texttt{valtiopaivat-records}, release-blocking tests should verify that all XML files parse, all files conform to the chosen TEI/schema rules, all required header fields are present, all \texttt{xml:id} values are unique within their scope, page links are present and well formed, file names can be parsed into session and estate/source-volume metadata, and normalised estate labels are valid. If dates are included, tests should distinguish between source-verified dates and session-level placeholders.
+Data-integrity tests are deterministic checks that should hold across the entire released dataset. They are designed to catch broken structure, impossible references, and violations of the public data interface before a revision is accepted.
 
-For \texttt{valtiopaivat-persons}, release-blocking tests should verify that person identifiers are unique and consistently referenced across \texttt{name.csv}, \texttt{representative\_in.csv}, \texttt{wikipedia-url.csv}, and \texttt{person-registry.json}; that diet and estate labels are drawn from documented controlled vocabularies; that source files are represented in the derived tables; and that the denormalised JSON registry is consistent with the tabular data. Tests should also check known cross-repository expectations, such as whether record sessions and person-data diets use compatible labels.
+For \texttt{valtiopaivat-records}, acceptance-blocking tests should verify that all XML files parse, all files conform to the chosen TEI/schema rules, all required header fields are present, all \texttt{xml:id} values are unique within their scope, page links are present and well formed, file names can be parsed into session and estate/source-volume metadata, and normalised estate labels are valid. If dates are included, tests should distinguish between source-verified dates and session-level placeholders. All tests for the data are in the appendix.
+
+For \texttt{valtiopaivat-persons}, acceptance-blocking tests verify that person identifiers are unique and consistently referenced across \texttt{name.csv}, \texttt{representative\_in.csv}, \texttt{wikipedia-url.csv}, and \texttt{person-registry.json}; that diet and estate labels are drawn from documented controlled vocabularies; and that source files are represented in the derived tables. Tests also check known cross-repository expectations, such as whether record sessions and person-data diets use compatible labels.
 
 \subsection{Manual quality control}
 
-Automated tests cannot determine whether all OCR text, page links, representative names, or estate memberships faithfully represent the source. Manual quality control is therefore used in addition to data-integrity testing. Following the SWERIK corpus workflow, automated checks are run first; once they pass for a proposed revision, a random sample of 20 source-comparable edits is manually reviewed against the original source. If at least 15 of the sampled edits are judged to change the data from incorrect to correct, the revision is accepted. If the revision is accepted but potential sources of error are identified, they are filed as follow-up issues and prioritised by the research group.
+Automated tests cannot determine whether all OCR text, page links, representative names, or estate memberships faithfully represent the source. Manual quality control is therefore used in addition to data-integrity testing. Following the Swedish parliamentary corpus workflow, automated checks are run first; once they pass for a proposed revision, a random sample of 20 source-comparable edits is manually reviewed against the original source. If at least 15 of the sampled edits are judged to change the data from incorrect to correct, the revision is accepted. If the revision is accepted but potential sources of error are identified, they are filed as follow-up issues and prioritised by the research group.
 
 \subsection{Estimation of data quality}
 
 \draftnote{The development branch already includes an OCR quality estimate. Before submission, regenerate these numbers from the release commit and decide whether to show the plot from \texttt{quality/estimates/ocr-qe-plot.png}.}
 
-For the records, OCR quality is estimated against manually transcribed line samples stratified by session and estate. The development branch contains 534 evaluated lines across 114 record files and all 15 session folders. In that estimate, mean word error rate is approximately 0.10 and mean character error rate is approximately 0.024, with medians of zero for both metrics. These figures should be interpreted as preliminary until the gold-standard sampling design and released estimate script are fully documented. Additional quality estimation should cover page-link accuracy, session/date metadata accuracy, estate-label normalisation, person-list extraction accuracy, and representative-to-person matching accuracy.
+For the records, OCR quality is estimated against manually transcribed line samples stratified by session and estate. The development branch contains 534 evaluated lines across 114 record files and all 15 session folders. In that estimate, mean word error rate is approximately 0.10 and mean character error rate is approximately 0.024, with medians of zero for both metrics.  
+
+Additional quality estimation cover page-link accuracy, session/date metadata accuracy, estate-label normalisation, person-list extraction accuracy, and representative-to-person matching accuracy.
 
 \subsection{Known limitations}
 
-The current record corpus is a structured text layer rather than a fully interpreted proceedings corpus. Although the development branch includes utterance and segment elements, users should not assume that all speaker turns, agenda items, or semantically complete paragraphs have been fully validated unless the released documentation states this explicitly. OCR errors, historical spelling variation, mixed Swedish and Finnish terminology, fragmented lines, and printed layout artefacts remain part of the source-derived representation.
-
-The person dataset is useful as a stable representative register, but its current source base and extraction process should be documented more fully before release. Wikipedia-derived source pages are practical starting points, but they require validation and should be supplemented or cross-checked against authoritative parliamentary, archival, or biographical sources where possible. The apparent mismatch around 1872 between record folders/source files and the derived representative table should be resolved or documented before release.
+The current record corpus is a structured text rather than a fully interpreted proceedings corpus. Although the corpus includes utterance and segment elements, users should not assume that all speaker turns, agenda items, or semantically complete paragraphs have been fully validated unless the released documentation explicitly states so. OCR errors, historical spelling variation, mixed Swedish and Finnish terminology, fragmented lines, and printed layout artefacts remain part of the data.
 
 The technical validation process is intended to identify and document these limitations, not to imply that the data are error-free. Following the iterative-curation model, known limitations are treated as targets for future tests, quality estimates, and versioned corrections \cite{yrjanainen2025iterative}.
 
 \section{Usage Notes}
 
+\draftnote{Here we will write a short text leading in.}
+
 \subsection{Recommended access patterns}
 
-Users should work from versioned releases of the two repositories rather than from moving development branches. The safest workflow is to select a release of \texttt{valtiopaivat-records}, select the matching release of \texttt{valtiopaivat-persons}, and keep both release versions in analysis metadata. TEI XML should be parsed with a namespace-aware XML parser. When scripts are written in Python, SWERIK utilities such as \texttt{pyriksdagen.io.parse\_tei} and \texttt{pyriksdagen.io.write\_tei} should be reused where applicable, with Valtiopäivät-specific wrappers added only where the Swedish Riksdag assumptions do not fit.
+Users work from versioned releases of the two repositories rather than from moving development branches. The safest workflow is to select a release of \texttt{valtiopaivat-records}, and a release of \texttt{valtiopaivat-persons}. TEI XML should be parsed with a namespace-aware XML parser, something that is supplied through the \texttt{pyvaltio} python library for Python users. 
 
 \subsection{Joining records and persons}
 
-The current records do not yet expose a complete speaker-to-person annotation layer. Users should therefore not infer person participation inside proceedings solely from text strings. The representative data should be used for session- and estate-level context, and direct links between record text and person identifiers should be used only when the released XML or metadata explicitly provides such links.
+\mm{Explain more here how to connect the data.}
 
-\subsection{Interpreting estate labels}
-
-Estate labels occur in multiple languages and spelling conventions. For analysis, users should rely on documented normalised estate labels, while retaining source labels for provenance. Estate membership should be interpreted as time-varying and diet-specific. A person may appear in more than one estate across the full period, and such cases should be analysed historically rather than forced into a single global category.
 
 \section{Data Availability}
 
 \draftnote{Add DOI/accession information after release.}
 
-The data will be made available through the GitHub repositories \url{https://github.com/swerik-project/valtiopaivat-records} and \url{https://github.com/swerik-project/valtiopaivat-persons}. The final manuscript should cite the archived release versions, including DOIs if available, and should state the exact release tags used for the statistics and validation results reported in the paper.
+The data is made available through the GitHub repositories \url{https://github.com/swerik-project/valtiopaivat-records} and \url{https://github.com/swerik-project/valtiopaivat-persons}. 
+
+\draftnote{The final manuscript should cite the archived release versions, including DOIs if available, and should state the exact release tags used for the statistics and validation results reported in the paper.}
 
 \section{Code Availability}
 
 \draftnote{State where custom code is available, including version, commit, software dependencies, and parameters needed to regenerate or validate the dataset.}
 
-Validation code, data-integrity tests, quality-estimation scripts, and documentation-generation scripts should live in the relevant data repositories. Scripts that are shared across repositories should use \texttt{pyriksdagen} where possible and should document any Valtiopäivät-specific assumptions. The final paper should cite the exact commits used to generate the release statistics, run the validation tests, and produce quality estimates.
+Validation code, data-integrity tests, quality-estimation scripts, and documentation-generation scripts live in the relevant data repositories. Scripts that are shared across repositories  use \texttt{pyvaltio} where possible. 
+
+\draftnote{The final paper should cite the exact commits used to generate the release statistics, run the validation tests, and produce quality estimates.}
 
 \section*{Author Contributions}
 
@@ -261,7 +272,7 @@ Validation code, data-integrity tests, quality-estimation scripts, and documenta
 
 \section*{Ethics Statement}
 
-\draftnote{State the ethical and legal basis for releasing public historical parliamentary materials and representative metadata. If an ethics review or GDPR assessment exists, describe the decision precisely.}
+\draftnote{State the ethical and legal basis for releasing public historical parliamentary materials and representative metadata. Its public published records and everyone is dead so there are no problem to use this for research.}
 
 \bibliography{IO/references}
 
