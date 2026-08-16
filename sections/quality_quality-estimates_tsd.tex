@@ -1,0 +1,14 @@
+% Titles, signature blocks and dates
+%
+Text-division quality in the corpus is assessed through a stratified sampling procedure ensuring temporal representativeness. Each parliamentary year contributes a random sample of three motions per chamber in which key structural components, submission date, title, and signature block (see \autoref{fig:qe-tsd}), are manually annotated by domain experts. These annotations serve as a benchmark for evaluating the automated segmentation algorithms that detect corresponding divisions across the corpus. Systematic comparison of manual and automated results enables estimation of precision and overall reliability, providing both a diagnostic tool for improvement and an empirical basis for assessing markup consistency.
+
+Overall, text-division accuracy is high. The temporary decrease in title and signature accuracy during the 1960s reflects minor formatting variations in the source material. Reduced title accuracy in the 2000s results from titles appearing only in metadata rather than in the document text. From 1970 onward, however, all titles are consistently available through metadata extracted from the Riksdag’s open data service.
+
+\begin{figure}[!h]
+    \begin{center}
+       \includegraphics[width=\columnwidth]{img/qe.png}
+        \caption{Estimated accuracy for identification of key textual divisions over time.
+        }%
+        \label{fig:qe-tsd}
+    \end{center}
+\end{figure}

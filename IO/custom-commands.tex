@@ -1,0 +1,30 @@
+\newcommand{\mm}[1]{\textcolor{red}{[M\aa ns: #1]}}
+\newcommand{\rb}[1]{\textcolor{olive}{[Bob: #1]}} % Who changed my color?!  :|
+\newcommand{\vy}[1]{\textcolor{teal}{[Väinö: #1]}}
+
+
+\usepackage{xpatch}
+\newlength{\tolineSpace}
+\setlength{\tolineSpace}{1mm}
+
+\newlength{\upBranch}
+\setlength{\upBranch}{0.7ex}
+
+\makeatletter
+
+\xpatchcmd{\dirtree}
+  {\vbox{\@nameuse{DT@body@1}}}
+  {\raisebox{-\tolineSpace}{\vbox{\@nameuse{DT@body@1}}}}
+  {}{}
+
+\xpatchcmd{\dirtree}
+  {\advance\dimen\z@ by-\@nameuse{DT@lastlevel@\the\DT@countiv}\relax}
+  {\advance\dimen\z@ by-\tolineSpace \advance\dimen\z@ by-\@nameuse{DT@lastlevel@\the\DT@countiv}\relax}
+  {}{}
+
+\xpatchcmd{\dirtree}
+  {\kern\DT@sep\box\z@\endgraf}
+  {\kern\DT@sep\raisebox{-\upBranch}{\box\z@}\endgraf}
+  {}{}
+
+\makeatother

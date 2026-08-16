@@ -1,0 +1,13 @@
+% OCR Quality
+%
+Evaluating OCR accuracy is essential for corpora derived from scanned documents, as recognition errors can compromise data reliability and distort downstream analyses such as information retrieval, text mining, and linguistic annotation. To ensure the digitized text faithfully represents the original material, we systematically assess OCR quality by sampling three pages per chamber and year and manually annotating three to six lines per page. Performance is benchmarked using three complementary metrics: Levenshtein distance, word error rate (WER), and character error rate (CER). These capture character-level similarity, token-level recognition accuracy, and overall typographical precision. Together, these measures provide a robust and interpretable assessment of OCR quality across linguistic and analytical dimensions (see \autoref{fig:ocr-quality}).
+
+\begin{figure}[t]
+    \begin{center}
+        %\fbox{\parbox{\columnwidth}{
+        \includegraphics[width=\columnwidth]{img/ocr-quality.png}%}}
+        \caption{OCR quality metrics by decade.}
+        \label{fig:ocr-quality}
+    \end{center}
+\end{figure}
+

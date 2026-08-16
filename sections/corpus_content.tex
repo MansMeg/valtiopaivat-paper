@@ -1,0 +1,104 @@
+%% The Motion Corpus Content
+%
+\begin{figure}[!t]
+    \begin{center}
+        \begin{lstlisting}[language=parla, firstnumber=21]
+<body>
+  <pb facs="riksdagen-motions-pdf/data/1897/mot_1897__ak__40/mot_1897__ak__40-001.pdf"/>
+  <fw xml:id="i-2FEFQZszu9rmRobJuWysQ7">
+  4 Motioner i Andra Kammaren, N:o 40.
+  </fw>
+  <div xml:id="i-QHY1c76BXP3JMvKx654YhM" type="motBody">
+    <div xml:id="i-K8mwrUExZaNvQ5tLT1jAwB">
+      <p xml:id="i-LBhyogamvsSzBDoXn946tF">
+        N:o 40.
+      </p>
+      <p xml:id="i-6Bw8ExcUdnQAnFvP4HUuB7" type="titleString">
+        Af blertar A.: W. Styrlander och G. Jansson i Krakerud, om tillägg. till: $ 25 mom. 1 i förordningen angående vilkoren för försäljning af bränvin m. m.
+      </p>
+      <p xml:id="i-HQweTRhu6bBXpHs3SKCSLW">
+        I gällande bränvinsförsäljningsförordning är det stadgadt, att å landet skall minuthandel med eller utskänkning af bränvin: vara förbjuden på eller inom 0,2 mil från: ställe, der auktion, marknad, torgdag, uppbördsstämma eller mönstring med beväringsmanskap hålles, hvaremot förordningen lagt i vederbörande polismyndighets hand att bestämma, om sådant förbud vid dylika tillfällen skall” meddelas i stad.
+      </p>
+      ...
+    </div>
+  </div>
+</body>
+        \end{lstlisting}
+        \caption{TEI excerpt for 1897:40 (for the same motion as in \autoref{fig:mot_egs_1897}).}%
+        \label{fig:tei}
+    \end{center}
+\end{figure}
+
+\noindent The motion corpus is encoded in a modified TEI (Text Encoding Initiative) schema designed to preserve Riksdag motions' linguistic content and formal structure. Each motion is represented as structured text with four main components reflecting parliamentary drafting conventions. The submission information section contains the Riksdag document identifier, main author, and declared topic. Proposals for parliamentary decisions, expressed as operative clauses (\textit{att-satser}) or under the heading `Proposed decision of the Riksdag' (\textit{Förslag till riksdagsbeslut}), form a distinct text division, positioned according to historical practice: near the end in two-chamber and early unicameral motions, but at the beginning in the later unicameral period (see Figure \ref{fig:mot_egs}). The main body contains the substantive argumentation, while the signature block records signatories and submission date. Each signatory is linked to the Member of Parliament database in \citet{yrjanainen-etal-2024-swedish}, enabling cross-referencing of legislators across documents and sessions. See \autoref{fig:tei} for an example of the TEI structure corresponding to Figure \autoref{fig:mot_egs_1897}.
+
+\begin{figure}[!t]
+    \begin{center}
+        \begin{lstlisting}[language=parla, firstnumber=3]
+<teiHeader>
+  <fileDesc>
+    <titleStmt>[...]</titleStmt>
+    <publicationStmt>[...]</publicationStmt>
+    <sourceDesc>
+      <bibl>
+        <title>
+          om information angående skatternas användning.
+        </title>
+        <idno type="rdwebb">FV02105</idno>
+        <rs type="number">105</rs>
+        <ref type="dokument_url_text">
+          http://data.riksdagen.se/dokument/FV02105/text
+        </ref>
+        [...]
+      </bibl>
+    </sourceDesc>
+  </fileDesc>
+  <profileDesc>
+    <particDesc>
+      <listPerson>
+        <person gender="man">
+          <idno>i-AnrRW8P2FoZPwmfbQGBp8u</idno>
+          <name>ARNE GADD</name>
+          <state type="partyAffiliation" ref="Q105112">
+            <desc>s</desc>
+          </state>
+        </person>
+        [...]
+      </listPerson>
+    </particDesc>
+    <correspDesc>
+     <correspAction xml:id="i-5UY4AJY8Nmcxu9xJbAkSd1" type="signed"/>
+      <correspContext corresp="i-5UY4AJY8Nmcxu9xJbAkSd1">
+        <note type="signatory" corresp="i-AnrRW8P2FoZPwmfbQGBp8u"/>
+        [...]
+      </correspContext>
+    </correspDesc>
+    [...]
+  </profileDesc>
+</teiHeader>
+        \end{lstlisting}
+        \caption{TEI header for 1972:105 (for the same motion as in \autoref{fig:mot_egs_1972}).}%
+        \label{fig:tei-header}
+    \end{center}
+\end{figure}%
+
+The TEI header of each motion encodes unified metadata describing the document and its corpus relations. In Version 1.0.0, the header provides a minimal yet consistent record, including links between signatories and the MP database, the motion’s title or topic, submission date, and external identifiers from the Riksdag’s open data API. It also cross-references alternative digital versions, such as the Riksdag’s official publication, our in-house PDF, and ALTO XML files from OCR processing. This ensures provenance and version transparency across archival environments (see \autoref{fig:tei-header}).
+
+The header–body structure mirrors the division between metadata and historical text. The body reproduces the motion as printed, preserving layout conventions and embedded cues like submission dates or author attributions. The header provides a normalized, comprehensive metadata layer that supplements or corrects missing information. For example, modern motions omit submission dates, which are supplied via the Riksdag’s API. Recent documents also include richer metadata in general, e.g. on committee referrals and administrative handling, which is completely absent from older materials. This dual design secures both historical fidelity and interoperability with current metadata standards.
+
+Standardized encoding of text and metadata enables longitudinal analyses of parliamentary language and behavior. Because each motion is linked to metadata on authorship, topic, and date, patterns over time can be traced, such as trends in motion volume, length, cross-referencing (see \autoref{fig:motion-nts}), textual complexity (\autoref{sect:complexity}), or cosponsorship (\autoref{sect:cosponsor}). Examination of such data trends is an analytically valuable basis for research, as recurrent textual patterns often expose implicit norms and changing understandings of legislative procedure. Notice, for example, how in \autoref{fig:tokens-per-chamber} motion length declines while cross-referencing increases between 1920 and 1970, peaking in the 1960s when MPs began linking broadly to related motions beyond mirrored versions across chambers.
+%
+\noindent\begin{figure}[!t]
+    \begin{center}
+        \includegraphics[width=\columnwidth]{img/motion-nts.png}%}}
+        \caption{Motions by year: Number of motions submitted (top), average length of motions in tokens (middle), and average number of MP signatures per motion (bottom).}%
+        \label{fig:motion-nts}
+    \end{center}
+\end{figure}
+
+\noindent\begin{figure}[!t]
+    \begin{center}
+        \includegraphics[width=\columnwidth]{img/tokens-per-chamber.png}%}}
+        \caption{Average number of tokens per chamber, 1920 through 1970 (top). Shortening of motions from the 1950s is due, in part, to the increasing use of cross-references to existing motions (bottom).}% 
+        \label{fig:tokens-per-chamber}
+    \end{center}
+\end{figure}

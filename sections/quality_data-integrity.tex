@@ -1,0 +1,12 @@
+% Data-integrity tests
+
+The corpus undergoes 12 distinct data integrity tests, each designed to evaluate a specific dimension of data quality. These tests encompass, among other aspects, verification that all record files conform to the TEI XML schema, detection of potential duplicate motions, and confirmation that each motion was submitted within the corresponding mandate period of the signing members of parliament. Furthermore, the tests assess the completeness of the metadata and textual annotations associated with each motion. Specifically, elements that are expected to be present in all motions are systematically verified, e.g. date of submission, the title, and the signature (see \autoref{fig:DI-results} for the current result). The complete list of integrity tests is provided in \autoref{appendix:integrity-tests}.
+
+\begin{figure}[t]
+    \begin{center}
+        \includegraphics[width=\columnwidth]{img/integrity.png}
+        \caption{Data integrity testing: all motions should have key metadata annotated in the textual representation and / or listed in the teiHeader. Date, signature, and title coverage across the corpus.
+        }%
+        \label{fig:DI-results}
+    \end{center}
+\end{figure}

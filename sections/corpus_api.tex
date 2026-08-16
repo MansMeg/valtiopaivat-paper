@@ -1,0 +1,40 @@
+%% The Corpus Research Interface
+%
+A central component of the corpus is its formal interface, which defines how users interact with the data. Conceptually similar to an application programming interface (API), this ``corpus API'' provides a stable access layer even as the underlying content evolves. Following general software-engineering principles for long-term usability \cite{deSouzaEA2004}, stability means avoiding disruptive changes, such as relocating files, altering formats, or modifying metadata columns, which potentially break downstream workflows. The corpus employs a semantic-style versioning system \citep[see][]{preston2013semantic,yrjanainen-etal-2024-swedish}, where new major versions signal changes to the corpus API.
+
+The repository structure supports sustainability and reproducibility (see \autoref{fig:directory-structure}). The \texttt{data/} directory contains TEI-XML motion files organized by parliamentary year (e.g., \texttt{data/1867/}, \texttt{data/202324/}), mirroring the chronological organization of source material and enabling targeted analyses by session or period. Project documentation resides under \texttt{docs/}, and is automatically generated from embedded READMEs and docstrings during each release via CI. Updated documentation is published with every release to reflect the current corpus and processing pipelines.
+
+Error measurement and validation are implemented through the \texttt{quality/} and \texttt{test/} modules, forming a transparent evaluation framework. Within \texttt{quality/}, Python scripts compute quality metrics from manually annotated samples (\texttt{quality/data/}), with sampling documentation in \texttt{quality/docs/}, and results stored under \texttt{quality/estimates/}. The \texttt{test/} directory hosts automated integrity tests, with supporting data in \texttt{test/data/}, documentation in \texttt{test/docs/}, and version-controlled results in \texttt{test/results/}. This integrated structure ensures that all stages, from data ingestion to validation and documentation, remain reproducible, traceable, and openly verifiable.
+%
+\noindent\begin{figure}[h]
+    \setlength{\DTbaselineskip}{5pt}  % minimum size for footnotesize 
+    \renewcommand{\DTstyle}{\rmfamily\scriptsize}%
+    \fbox{%
+        \parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{%
+            {\tiny%
+                \dirtree{%
+        .1 riksdagen-motions/.
+        .2 data/.
+        .3 1867/.
+        .3 .../.
+        .3 202324/.
+        .2 docs/.
+        .2 quality/.
+        .3 data/.
+        .3 docs/.
+        .3 estimates/.
+        .2 test/.
+        .3 data/.
+        .3 docs/.
+        .3 results/.
+        .2 ....
+        .2 README.md.
+                }%
+            }%
+        }%
+    }
+    \caption{Directory structure of the corpus.}%
+    \label{fig:directory-structure}
+\end{figure}
+
+The dataset is publicly available in an open online repository, currently hosted on GitHub,\footnote{\url{https://github.com/swerik-project/riksdagen-motions}} to ensure transparent access and version control. We plan to provide regular, versioned releases of the dataset, with each release archived and assigned a DOI to facilitate citation and long-term reproducibility. Regarding licensing, the exact license governing the parliamentary proceedings is currently under deliberation by the administration of the Swedish Parliament. However, the data will certainly be released under an open license once this process is finalized, ensuring that researchers can freely access and reuse the material in accordance with the applicable terms.

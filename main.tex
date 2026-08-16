@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+\setlist{noitemsep}
+\bibliographystyle{plain}
+
+\newcommand{\draftnote}[1]{%
+    \par\noindent\textit{\textcolor{gray}{Drafting note: #1}}\par
+}
+
+
+\title{Roll-call votes in the Swedish parliament from 1935 to 2025}
+\author{Nisse Bergman, Fredrik Norén, Väinö Yrjänäinen, Robert Borges, Måns Magnusson, Jan Teorell}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+\draftnote{Jan, feel free to add persons and set the order as you please. We discussed putting Nisse first, if you are ok with that. You can put your authors wherever you like, and shovel around us, swerik people as you like.}
+
+\draftnote{
+The plan for the paper and data can be found here:
+\url{https://docs.google.com/document/d/1rEdyDHJvwK8U4ftu6Fghn60lJxSmFr_1ovUBPNhr65Q/edit?tab=t.0#heading=h.6mgh613bj2b4}
+}
+
+\begin{abstract}
+We present the first complete dataset of roll-call votes in the Swedish parliament from 1925 to 2025. The dataset contains parliamentary voting events and member-level vote choices, links members to stable person identifiers and parliamentary metadata, and documents the processing steps used to transform voting records into reusable research data. The resource is designed for researchers studying legislative behaviour, party cohesion, representation, government-opposition dynamics, parliamentary procedure, and the history of Swedish democracy. We also describe the related chair and speaker metadata. The paper documents the input sources, data model, versioning approach, technical validation, and known limitations, enabling users to evaluate the data's suitability for their own analyses.
+\end{abstract}
+
+\noindent\textbf{Keywords:} parliamentary data; roll-call votes; Swedish parliament; legislative behaviour; data curation; research infrastructure
+
+\tableofcontents
+
+\section{Background \& Summary}
+
+\draftnote{Scientific Data calls this section ``Background \& Summary'', not ``Introduction''. It should motivate the dataset, explain its value for reuse, and cite related datasets or prior publications. It should not make strong claims about novel empirical findings.}
+
+Roll-call votes are among the most widely used sources for studying legislative behaviour \cite{TODO,TODO,TODO}. They record how individual members of parliament vote on parliamentary decisions and can therefore be used to study party cohesion, government-opposition conflict, coalition management, representation, parliamentary agenda-setting, and institutional change \cite{TODO,TODO,TODO}. In the Swedish case, the voting records provide a long-running source for analysing parliamentary decision-making across the late bicameral period and the unicameral parliament.
+
+We present a dataset of roll-call votes in the Swedish parliament from 1925 to 2025. The data is part of the broader research infrastructure for Swedish parliamentary proceedings and is designed to be interoperable with the Swedish Parliament Corpus, which contains both debates and members of parliament (MPs) \cite{yrjanainen-etal-2024-swedish}. Each vote is represented with stable identifiers, source provenance, date and parliamentary-year data, voting alternatives, outcome information, and links to member-level vote choices where available.
+
+The dataset also depends on MP and, more importantly, chair data. The chairs and speakers are important because they affect the interpretation of voting records: they may preside over proceedings, be absent from ordinary voting rolls, appear in procedural source material, or help validate meeting and chamber context. For this reason, this paper treats the roll-call vote data and the relevant chair and speaker metadata as connected data records.
+
+\subsection{Roll-call voting in the Swedish parliament}
+
+\draftnote{Describe when and how roll-call votes are requested, recorded, and published in the Riksdag. Maybe Jan take this section?}
+
+\subsection{The voting records as source material}
+
+\draftnote{Describe the historical source types: printed records, digitised/OCR sources if relevant, born-digital Riksdag sources, APIs, PDFs, XML/HTML/JSON, or other source formats. Be precise about what begins in 1925 and how it changes over time. Maybe discuss the different source formats here.}
+
+\subsection{Relationship to existing Swedish parliamentary proceedings data}
+
+\draftnote{Explain how the voting records relate to the Swedish Parliament Corpus, the motions corpus, riksdagen-records, riksdagen-persons, and pyriksdagen. Cite the earlier records and motions papers here. Mån will write.}
+
+% TODO: Måns
+
+\section{Methods}
+
+\draftnote{Nature Scientific Data expects this section to describe practical steps used to create the data. For secondary datasets, all input data should be described precisely enough that readers can source the exact same material.}
+
+\subsection{Acquisition and preprocessing}
+
+\draftnote{Describe download, OCR if any, parsing, encoding normalisation, source-file naming, deduplication, and preservation of source links. I'm a little unsure how to do this, since it's been done in parallel by your two approaches. I think we can mention that this has been combined and that any differences have been manually assessed.}
+
+\subsection{Parsing vote events}
+
+\draftnote{Describe how a parliamentary voting event is detected and represented. Include event identifiers, date, chamber, vote number, agenda/document relation, matter under decision, and outcome}
+
+\subsection{Linking voters to person identifiers - the importance of chairs}
+
+\draftnote{Describe name matching, party/district/date constraints, use of riksdagen-persons, ambiguity handling, and what remains unmatched. The manuscript should describe the relevant tables, including chair identifiers, chamber affiliation, chair number, person assignments to chairs. It should also explain how this metadata affects validation of voting events and member-level records.}
+
+\subsection{Versioning and iterative curation}
+
+The voting-records dataset follows the versioning model developed for the Swedish Parliament Corpus and the Swedish Parliamentary Motions Corpus \cite{yrjanainen-etal-2024-swedish,borges2026motions}. In this model, the dataset is treated as a versioned state of the data rather than a one-off publication \cite{yrjanainen2025iterative}. Each released version represents the current best public state of the data, with stable file locations, stable identifiers, documented formats, and a release history that allows researchers to cite and reproduce analyses against a specific corpus version. We use semantic versioning for data: major versions mark incompatible changes to the data interface or interpretation, minor versions add new data or metadata in a backwards-compatible way, and patch versions correct errors or add data integrity tests without changing the expected user-facing structure.
+
+This approach also makes data curation an iterative process. Large parliamentary datasets cannot be made final before release: they combine historically changing sources, OCR or parsing steps, source-critical decisions, and person-linking tasks that are too large for complete manual inspection. Following the agile corpus-creation perspective of Voormann and Gut \cite{voorman2008}, and the implementation in the earlier SWERIK records and motions corpora \cite{yrjanainen-etal-2024-swedish,borges2026motions}, corrections are therefore handled as transparent revisions. Proposed changes are made in version control, checked by automated data-integrity tests, documented through issue or pull-request discussion, and, where relevant, manually reviewed through sampled examples before release.
+
+The theoretical motivation for this workflow is given by Yrjänäinen, Jonasson and Magnusson \cite{yrjanainen2025iterative}, who formalise iterative data curation as a process that can improve large datasets while preserving statistical control over quality. In practice, this means that error correction is not treated as an exceptional event or as evidence that the corpus has failed. Instead, errors are expected observations about a complex data object: they are documented, converted into tests or quality-estimation data where possible, corrected in a new corpus state, and made visible through versioned releases. The voting-records corpus and the accompanying chair metadata in the person database follow the same principle.
+
+\section{Data Records}
+
+\draftnote{This is the main section for what is shared and where it is hosted. Scientific Data asks for repository location, file overview, formats, folder structure, and definitions of bespoke fields. Avoid summary statistics here; use the optional Data Overview section for those.}
+
+
+\subsection{Original Voting Records}
+
+\draftnote{The corpus is built from voting records produced by the Swedish parliament. The final manuscript should list each input source, its temporal coverage, access route, source format, version or retrieval date, and any known discontinuities.
+The final text should also explain whether coverage is organised by calendar year, parliamentary year, chamber, session, document identifier, or voting event identifier. It should also clarify how the transition from the bicameral to the unicameral parliament is represented.
+}
+
+\begin{table}[h]
+\centering
+\caption{Draft inventory of input data sources. Replace placeholders with the exact source descriptions used for the released dataset.}
+\begin{tabular}{llll}
+\toprule
+Period & Source & Format & Processing route \\
+\midrule
+1935--YYYY & Historical voting records & To be specified & To be specified \\
+YYYY--YYYY & Transitional digital sources & To be specified & To be specified \\
+YYYY--2025 & Riksdag open data sources & To be specified & To be specified \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+
+
+\subsection{The Voting Records dataset}
+
+\draftnote{Define the vote-event files: one row/object per roll-call vote. Include XML, all names, identifiers, date fields, source links, decision metadata, and outcome fields.}
+
+\draftnote{Define the member-level data: one row/object per person and voting event. Include \texttt{person\_id}, \texttt{vote\_id}?, vote choice, party, chamber, mandate context, and source/provenance fields.}
+
+\begin{verbatim}
+riksdagen-voting-records/
+  data/
+  docs/
+  quality/
+  test/
+\end{verbatim}
+
+
+\subsection{The Person and Chair dataset}
+
+The voting records are linked to person and role metadata maintained in \texttt{riksdagen-persons}. This repository is person-centred: each person has a stable \texttt{person\_id}, and related tables describe names, parliamentary mandates, party affiliations, speaker roles, chair assignments, government roles, constituency information, and external identifiers. For the voting-records dataset, the most important tables are those that allow each member-level vote choice to be connected to the person who cast it and to the political and institutional context in which the vote took place. Party affiliation, mandate status, chamber, and parliamentary year are therefore treated as time-varying relations, not as fixed attributes of a person.
+
+Chair metadata are included in \texttt{riksdagen-persons} because the parliament chairs are part of the institutional machinery that produces and constrains voting records. The relevant chair tables describe the parliamentary chairs themselves, including the chamber and chair number, as well as the assignment of persons to chairs over time. Speaker and deputy-speaker role intervals provide complementary information about persons who preside over parliamentary sittings. These data make it possible to distinguish ordinary member participation from presiding roles, to validate whether a person could plausibly appear in a voting or procedural context on a given date, and to document cases where voting behaviour or absence from a roll call is connected to parliamentary office.
+
+The person and chair metadata are also part of the reproducibility infrastructure for the voting records. A member-level vote should not merely contain a printed name string from a source. It should, where possible, link that name string to a stable person identifier and to the relevant date-specific metadata used for disambiguation. Remaining uncertainty, such as unresolved or ambiguous voter names, should be preserved in the voting records data rather than silently forced into a single-person match.
+
+Since \texttt{riksdagen-persons} is of use not only to the voting records, a first version (1.0) of this repository was introduced in \cite{yrjanainen-etal-2024-swedish}. Here we release version 2.0, which contains both the chairs and additional metadata on the MPs from 1867.
+
+\draftnote{Here we will add all information that has been added since v1}
+
+
+\subsection{Identifiers and provenance}
+
+The voting record dataset uses several complementary identifiers. Identifiers are included to map voting records data and the person database. The central join key for persons is \texttt{person\_id}; member-vote records should use stable vote identifiers that remain unchanged across patch-level data corrections. Where official Riksdag identifiers exist, these are preserved as source identifiers. This separation allows the corpus to maintain stable internal joins while retaining traceability to the parliamentary source images.
+
+Vote-level records identify the source document or source endpoint from which the vote was extracted. For historical or OCR-derived material, provenance includes page references.
+
+The person database also stores external authority identifiers, including Riksdag identifiers and other stable identifiers where available. These external identifiers are intended to support joins to maintained external resources, not to duplicate broad biographical information inside the voting-records dataset. This follows the principle that corpus-facing metadata should be limited to the information needed to represent, interpret, validate, or document the provenance of parliamentary data.
+
+\subsection{Repository and Release}
+
+The data described in this paper are released through two Swedish Parliamentary Corpus repositories. The roll-call vote data are released in the \texttt{riksdagen-voting-records} repository, which contains the voting records in TEI format, documentation, tests, and quality-control material for the voting-records dataset. With this paper, we release version 1.0.0 of \texttt{riksdagen-voting-records}. This version is intended as the first stable public release of the voting-records corpus and defines the initial public data interface for downstream users.
+
+We will also supply the original documents as PDF files by being linked from the TEI XML formats of the voting records.
+
+The person, role, party, mandate, speaker, and chair metadata used to interpret the voting records are released in the \texttt{riksdagen-persons} repository. The chair-related work described in this paper expands the person database with the parliamentary chair metadata needed to validate and interpret the roll-call vote data. With this paper, we release version 2.0.0 of \texttt{riksdagen-persons}, reflecting that the repository contains a richer person-and-role data model than the version described with the Swedish Parliament Corpus \cite{yrjanainen-etal-2024-swedish}. Both repositories are version-controlled and will be archived as separate citable releases. 
+
+
+\section{Data Overview}
+
+\draftnote{This optional Scientific Data section can contain a small amount of descriptive information. Limit it to one or two figures/tables and a short paragraph. Do not turn it into a results section.}
+
+\draftnote{Suggested figure: number of roll-call votes and member-vote observations by parliamentary year, with a visual marker for the 1971 institutional transition. Suggested table: total vote events, member-vote records, persons, parties, chambers, and years covered.}
+
+\section{Technical Validation}
+
+\draftnote{This section should document the evidence that the dataset is technically sound. It can include tests, quality estimates, manual samples, and known limitations.}
+
+\subsection{Automated data-integrity tests}
+
+Before release, and before changes are merged into the data materials development branch, the voting-records dataset is checked using the same distinction between data-integrity testing and quality estimation used in the Swedish Parliament Corpora \cite{yrjanainen-etal-2024-swedish,borges2026motions}. Data-integrity tests are deterministic and should hold across the entire released dataset. They are designed to catch broken structure, impossible references, and violations of the public data interface before a revision is accepted to the data.
+
+For the voting-records repository, these tests should include checks that all required files and columns are present, identifiers are unique, dates and parliamentary years are valid, and source links are present. For the chairs and person data, integrity tests verify that referenced \texttt{person\_id} values exist in \texttt{riksdagen-persons} and that linked persons have plausible mandate, chamber, party, chair, or speaker-role intervals for the relevant date. All tests are described in the appendix. There we also indicate what tests are new for version 2.0 of the \texttt{riksdagen-persons} repository.
+
+\subsection{Manual quality control}
+
+Automated tests cannot determine whether all extracted vote events and member-level choices faithfully represent the source. Manual quality control is therefore used in addition to data-integrity testing. Following the Swedish Parliamentary Corpora, automated checks are run first; once they all pass for a new proposed revision, a random sample of 20 source-comparable units is manually reviewed against the original voting record. If at least 15 of the sampled changes or edits are judged to be correct, the revision of the data is accepted. If the data is accepted but potential sources of error are identified, they are filed as follow-up issues to be handled. These data curation issues are discussed and prioritised by the research group.
+
+\subsection{Estimation of data quality}
+
+\draftnote{Here we should add all Jans results on the data quality of the material.}
+
+\subsection{Known limitations}
+
+The dataset is designed for longitudinal reuse, but users should account for historically changing practices. Voting records may differ over time in how votes are ordered, how absent or non-voting members are represented, how abstentions are distinguished from absence, and how presiding officers are handled. Changes in parliamentary procedure, chamber structure, and publication format can therefore affect comparability across periods even when the normalised data model is stable.
+
+\draftnote{Maybe elaborate here on important changes in practice?}
+
+Historical and OCR-derived sources may also contain representation errors that are not fully eliminated in version 1.0.0 of the voting-records dataset. These may include OCR errors in names or vote choices, ambiguous name strings, imperfect source-page references, uncertain matter descriptions, or missing contextual metadata. The technical validation process is intended to identify and document these issues, not to imply that the data are error-free. Following the iterative-curation model, known limitations are treated as targets for future tests, quality estimates, and versioned corrections \cite{yrjanainen2025iterative}.
+
+\section{Usage Notes}
+
+\subsection{Recommended access patterns}
+
+\draftnote{Explain whether users should work from released CSV/Parquet/XML files, the GitHub repository, pyriksdagen, or another API. Include compact examples only if they help reuse.}
+
+\subsubsection{Joining votes to persons, parties, and chairs}
+
+\draftnote{Explain the safest join keys and the time-varying nature of party, mandate, speaker, and chair metadata. Warn users not to treat party affiliation or role as timeless person attributes.}
+
+\subsection{Interpreting vote choices}
+
+\draftnote{Explain how to interpret abstentions, absences, non-votes, paired votes, chair participation, and source-era differences.}
+
+\section{Data Availability}
+
+\draftnote{Repeat the main repository, DOI/accession, release version, and practical access information from Data Records. Some duplication with Data Records is expected by Scientific Data.}
+
+\section{Code Availability}
+
+\draftnote{Scientific Data requires this statement for all papers. State where custom code is available, including version, commit, software dependencies, and any parameters needed to regenerate or validate the dataset. The code used to create, validate, and release the dataset will be made available in a separate repository. All tests are part of the original repositories. However, because the focus is on data version control and iterative curation, the code is less relevant. The important parts are the data, the tests, and the review process that provide error guarantees. }
+
+
+\section*{Author Contributions}
+
+\draftnote{Required. Add each author's contribution. Feel free to elaborate here.}
+
+
+
+\section*{Competing Interests}
+
+\draftnote{Required. Add a positive or negative competing interests statement, depending on the submission system's requirements.}
+
+\section*{Acknowledgements}
+
+\draftnote{Optional. We should just add names to persons here that are not authors but are important contributors.}
+
+\section*{Funding}
+
+\draftnote{Required. List funders and grant numbers, or state that the work received no external funding. We should mention SWERIK as funding here. Also Jans project.}
+
+
+\section*{Ethics Statement}
+
+\draftnote{We should state that you did an ethics review that was rejected due to the research database, Jan. I.e., it is just GDPR that is required and that we follow that since this is only open public intentionally published material.}
+
+\bibliography{IO/references}
+
+\section*{Appendecies}
+
+
+\subsection*{Data integrity tests}
+
+\subsubsection*{\texttt{riksdagen-voting-records}}
+
+\draftnote{Here we will automatically extract the tests and their description from the test we have implemented, i.e. the test names and docstrings.}
+
+\subsubsection*{\texttt{riksdagen-persons}}
+
+\draftnote{Here we will automatically extract the tests and their description from the test we have implemented, i.e. the test names and docstrings. Since we will release version 2.0, we will include all tests here, even though those not directly connected to chairs. We will also mark what tests are new in version 2.0 vs. 1.0.}
+
+
+\end{document}

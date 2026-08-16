@@ -1,0 +1,71 @@
+\usepackage[]{IO/lrec2026}
+\usepackage{
+    caption,%
+    courier,%
+    enumitem,%
+    graphicx,%
+    subcaption,%
+    tabularx,%
+    xcolor,%
+    float,%
+    stfloats%
+}
+\usepackage[utf8]{inputenc}
+\bibliographystyle{IO/lrec2026-natbib.bst}
+\usepackage{dirtree}
+% COLORS FOR SYNTAX HIGHLIGHTING
+\definecolor{editorLightGray}{cmyk}{0.05, 0.05, 0.05, 0.1}
+\definecolor{editorGray}{cmyk}{0.6, 0.55, 0.55, 0.2}
+\definecolor{editorPurple}{cmyk}{0.4,0.9,0,0}
+\definecolor{editorWhite}{cmyk}{0, 0, 0, 0}
+\definecolor{editorBlack}{cmyk}{1, 1, 1, 1}
+\definecolor{editorOrange}{cmyk}{0, 0.65, 1, 0}
+\definecolor{editorBlue}{cmyk}{1, 0.5, 0, 0}
+\definecolor{editorPink}{cmyk}{0, 1, 0, 0}
+\usepackage{listings}
+% SYNTAX HIGHLIGHTING FOR PARLACLARIN
+%\usepackage{courier}
+\setmonofont{Source Code Pro}
+\lstset{%
+    % Basic design
+    backgroundcolor=\color{editorWhite},
+    %basicstyle={\footnotesize\ttfamily}, 
+    basicstyle=\tiny\ttfamily, %or \small or \footnotesize etc.
+    frame=l,
+    % Line numbers
+    %xleftmargin={20pt},
+    numbers=left,
+    stepnumber=1,
+    firstnumber=1,
+    numberfirstline=false,
+    numbersep=5pt,       % <--- reduce space between numbers and code
+    xleftmargin=12pt,
+    % Code design
+    %identifierstyle=\color{editorOrange},
+    keywordstyle=[1]\color{editorPink}\bfseries,
+    keywordstyle=[2]\color{editorBlue}\bfseries,
+    keywordstyle=[3]\color{editorBlack}\bfseries,
+    keywordstyle=[4]\color{editorBlue}\bfseries,
+    commentstyle=\color{editorGray}\ttfamily,
+    stringstyle=\color{editorPurple},
+    % Code
+    language=xml,
+    alsodigit={.:},
+    tabsize=1,
+    showtabs=false,
+    showspaces=false,
+    showstringspaces=false,
+    extendedchars=true,
+    breaklines=true,
+    breakindent=0pt,
+}
+
+\lstdefinelanguage{parla}{
+  language=xml,
+  sensitive=true,
+  tagstyle=\color{editorBlue},
+  markfirstintag=true,
+  morecomment=[s]{<!-}{-->},
+  alsoletter={!},
+  keywords={},
+}

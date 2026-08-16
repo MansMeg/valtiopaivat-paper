@@ -1,0 +1,12 @@
+% MP Mapping
+%
+Signatures in the motions are mapped to the database of members of parliament introduced by \citet{yrjanainen-etal-2024-swedish}, enabling full interoperability with the Swedish Parliament Corpus and the complete set of metadata associated with each MP. The algorithm takes a name string extracted from the document body or \texttt{teiHeader} along with a small dictionary of metadata that can be reliably extracted from (a) the document content, including a party abbreviation, location specifier of the MP or the document date, and (b) the file name itself, including the parliament year and the chamber; name strings are matched against names in the MP database and strings matching multiple persons are disambiguated with the associated metadata. The mapping performs exceptionally well for motions from the unicameral period (see \autoref{fig:signature-quality}). Despite a well-developed algorithm for linking name strings to the MP database, the bicameral period presents greater challenges, primarily due to the complexity of parsing blocks of multiple signatures (e.g. the dip in coverage in the 1940s and 50s). These difficulties arise from variation in the number of given names and surnames, inconsistent use of initials, and shifting conventions in the spatial layout and punctuation used to delimit list items. 
+
+\begin{figure}[!h]
+    \begin{center}
+        \includegraphics[width=\columnwidth]{img/signature-mapping.png}
+        \caption{Coverage of signatures mapped to entries in the MP database.
+        }%
+        \label{fig:signature-quality}
+    \end{center}
+\end{figure}

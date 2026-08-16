@@ -1,0 +1,14 @@
+To capture how Swedish texts vary in linguistic sophistication over time, six complementary metrics were computed that jointly describe different dimensions of textual complexity (see \autoref{fig:complexity}). Mean sentence length reflects syntactic complexity: longer sentences typically involve more embedded clauses and coordination, offering a rough but reliable indicator of grammatical elaboration. Measure of Textual Lexical Diversity \cite[MTLD][]{mccarthy2010mtld} quantifies how quickly vocabulary repeats, providing a length-independent measure of lexical variety and stylistic richness. Average word frequency and the proportion of low-frequency words gauge lexical sophistication, indicating the balance between common, easily accessible vocabulary and rarer, domain-specific terms that require more advanced linguistic competence \cite[cf.][]{chen2016characterizing}.
+
+\begin{figure}[!t]
+    \begin{center}
+        \includegraphics[width=\columnwidth]{img/complexity.png}
+        \caption{Complexity metrics}\label{fig:complexity}
+    \end{center}
+\end{figure}
+
+To extend the analysis beyond surface form, adjacent-sentence similarity is computed using multilingual sentence embeddings, estimating how semantically cohesive a text is; high similarity suggests tight topical focus and repetition, while lower similarity implies greater conceptual progression or narrative dynamism \cite{foltz1998lsa, reimers-2019-sentence-bert}. Finally, pseudo-perplexity derived from a pretrained Swedish BERT language model approximates the overall predictability of the text: lower perplexity indicates more conventional and predictable phrasing, whereas higher values suggest syntactically or semantically complex constructions \cite{griciute-etal-2022-cusp, malmsten2020playing}.
+
+Together, these measures provide a multidimensional yet computationally efficient profile of textual complexity, integrating structural (morphosyntactic), lexical, and semantic perspectives without requiring manual annotation or language-specific training. From 1867 to 2024, the six complexity measures reveal distinct yet coherent patterns. Average word frequency increases steadily, while both lexical diversity (MTLD) and the proportion of low-frequency words decline, indicating a gradual shift toward more common and uniform vocabulary. Mean sentence length decreases from the late nineteenth century to the 1960s, rises sharply mid-century, and then falls again in recent decades. Adjacent-sentence similarity remains relatively stable until the 1960s, followed by alternating increases and decreases, whereas pseudo-perplexity fluctuates irregularly between 1.3 and 1.7 without a consistent trend. Overall, the results show a long-term reduction in lexical and syntactic complexity, with largely stable cohesion and linguistic predictability across the 157 years.
+
+

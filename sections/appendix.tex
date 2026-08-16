@@ -1,0 +1,29 @@
+\section{Comprehensive list of data integrity tests}
+\label{appendix:integrity-tests}
+
+For each new proposed revision to the corpus, we do multiple data integrity tests to control the quality of the corpus. These tests are continuously developed and increased as new errors are found or when new manual controls based on the sources are made. Below are the data integrity checks currently included in the corpus.
+
+
+    \subsection{Corpus File Integrity}
+    
+    \begin{enumerate}[noitemsep]
+        \item Test that there are no duplicate files in the corpus.
+        \item Test that no file name contains the string ``None''.
+    \end{enumerate}
+
+    \subsection{Document Content Integrity}
+
+    \begin{enumerate}
+        \item Test that every motion has a \texttt{<teiHeader>} element.
+        \item Test that every motion's \texttt{<author>} element under \texttt{<titleStmt>} in the \texttt{teiHeader} is not empty.
+        \item Test that every motion's \texttt{<title>} element under \texttt{<titleStmt>} in the \texttt{teiHeader} is not empty.
+        \item Test that every motion has a \texttt{<body>} element.        
+        \item Test that every motion's \texttt{<body>} element is not empty.
+        \item Test that every motion is associated with its date of submission, either in the \texttt{teiHeader} metadata or annotated in its \texttt{body}.
+        \item Test that every motion has a title either in the metadata in the \texttt{teiHeader} or annotated in its \texttt{body}.
+        \item Test that every motion is associated with at least one MP signatory.
+        \item Test that MPs only sign motions during their mandate period.
+        \item Test that XML in all motion files is schema compliant
+    \end{enumerate}
+
+
